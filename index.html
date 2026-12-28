@@ -122,6 +122,11 @@
             border-color: var(--primary);
         }
 
+        .source-btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
         /* CONTROLS */
 
         .controls {
@@ -170,37 +175,55 @@
         .status {
             text-align: center;
             color: var(--muted);
-            padding: 35px 15px;
-            font-size: 14px;
+            padding: 25px 15px;
+            font-size: 13px;
         }
 
         /* GALLERY */
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
         }
 
         .gallery-card {
-            background: var(--card);
-            border: 1px solid var(--border);
+            position: relative;
+            aspect-ratio: 4 / 3;
+            background: #e8eef8;
             border-radius: var(--radius);
             overflow: hidden;
-            transition: .25s;
             cursor: pointer;
+            isolation: isolate;
+            animation: cardAppear .45s ease both;
+            transition: transform .25s, box-shadow .25s;
         }
 
         .gallery-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(15, 23, 42, .09);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, .16);
         }
 
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* IMAGE */
+
         .image-wrap {
-            position: relative;
-            aspect-ratio: 4 / 3;
-            background: #e8eef8;
+            position: absolute;
+            inset: 0;
+            z-index: 0;
             overflow: hidden;
+            background: #e8eef8;
         }
 
         .image-wrap img {
@@ -208,41 +231,248 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: .35s;
+            opacity: 0;
+            transition: opacity .45s ease, transform .5s ease;
+        }
+
+        .image-wrap img.loaded {
+            opacity: 1;
         }
 
         .gallery-card:hover .image-wrap img {
-            transform: scale(1.04);
+            transform: scale(1.06);
         }
+
+        /* IMAGE LOADING SHIMMER */
+
+        .image-wrap::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(
+                100deg,
+                #e8eef8 20%,
+                #f8fafc 40%,
+                #e8eef8 60%
+            );
+            background-size: 200% 100%;
+            animation: shimmer 1.5s linear infinite;
+            transition: opacity .3s ease;
+            pointer-events: none;
+        }
+
+        .image-wrap.image-ready::before,
+        .image-wrap.image-failed::before {
+            opacity: 0;
+            animation: none;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: -200% 0;
+            }
+        }
+
+        /* DARK OVERLAY */
+
+        .gallery-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, .12),
+                transparent 30%,
+                rgba(0, 0, 0, .25) 55%,
+                rgba(0, 0, 0, .88) 100%
+            );
+        }
+
+        /* CATEGORY */
 
         .image-category {
             position: absolute;
             top: 12px;
             left: 12px;
-            background: rgba(15, 23, 42, .75);
+            z-index: 3;
+            background: rgba(15, 23, 42, .72);
             color: white;
             padding: 6px 10px;
-            border-radius: 20px;
+            border-radius: 30px;
             font-size: 11px;
+            font-weight: 600;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, .15);
         }
 
+        /* PHOTO ID */
+
+        .photo-id {
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+            z-index: 3;
+            min-width: 27px;
+            padding: 7px 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 23, 42, .78);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, .3);
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1;
+            backdrop-filter: blur(8px);
+            writing-mode: vertical-rl;
+        }
+
+        /* PHOTO INFORMATION */
+
         .photo-info {
-            padding: 15px;
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2;
+            padding: 18px 18px 16px 46px;
+            color: white;
         }
 
         .photo-info h3 {
             font-size: 16px;
             line-height: 1.4;
+            font-weight: 700;
             margin-bottom: 9px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .photo-meta {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             flex-wrap: wrap;
             gap: 7px;
+            color: rgba(255, 255, 255, .85);
+            font-size: 11px;
+        }
+
+        /* IMAGE ERROR */
+
+        .image-error {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             color: var(--muted);
             font-size: 12px;
+            background: #e8eef8;
+            z-index: 1;
+        }
+
+        .image-error span {
+            font-size: 23px;
+            opacity: .65;
+        }
+
+        /* SKELETON CARDS */
+
+        .skeleton-card {
+            pointer-events: none;
+            cursor: default;
+            background: #e8eef8;
+            overflow: hidden;
+        }
+
+        .skeleton-card::after {
+            display: none;
+        }
+
+        .skeleton-line {
+            height: 10px;
+            border-radius: 20px;
+            background: linear-gradient(
+                100deg,
+                #dce5f1 20%,
+                #f8fafc 40%,
+                #dce5f1 60%
+            );
+            background-size: 200% 100%;
+            animation: shimmer 1.5s linear infinite;
+        }
+
+        .skeleton-content {
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            bottom: 18px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .skeleton-title {
+            width: 80%;
+            height: 15px;
+        }
+
+        .skeleton-meta {
+            width: 55%;
+            height: 9px;
+        }
+
+        .skeleton-tag {
+            position: absolute;
+            top: 13px;
+            left: 13px;
+            width: 65px;
+            height: 23px;
+            border-radius: 20px;
+        }
+
+        /* LOAD MORE AREA */
+
+        .load-more-area {
+            min-height: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .loading-indicator {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .loader {
+            width: 17px;
+            height: 17px;
+            border: 2px solid #dbeafe;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin .7s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         /* EMPTY */
@@ -261,26 +491,13 @@
             margin-bottom: 8px;
         }
 
-        /* IMAGE ERROR */
-
-        .image-error {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--muted);
-            font-size: 12px;
-            background: #e8eef8;
-        }
-
         /* PREVIEW */
 
         .preview {
             position: fixed;
             inset: 0;
             z-index: 1000;
-            background: rgba(0, 0, 0, .9);
+            background: rgba(0, 0, 0, .94);
             display: none;
             align-items: center;
             justify-content: center;
@@ -335,12 +552,16 @@
             margin-top: 45px;
         }
 
+        /* TABLET */
+
         @media (max-width: 800px) {
             .gallery-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 14px;
             }
         }
+
+        /* MOBILE */
 
         @media (max-width: 500px) {
             .container {
@@ -365,22 +586,63 @@
             }
 
             .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 10px;
             }
 
+            .gallery-card {
+                aspect-ratio: 3 / 4;
+            }
+
             .photo-info {
-                padding: 11px;
+                padding: 12px 10px 12px 39px;
             }
 
             .photo-info h3 {
                 font-size: 13px;
+                margin-bottom: 6px;
             }
 
             .photo-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
                 font-size: 10px;
+            }
+
+            .image-category {
+                top: 9px;
+                left: 9px;
+                font-size: 10px;
+                padding: 5px 8px;
+            }
+
+            .photo-id {
+                left: 7px;
+                min-width: 24px;
+                padding: 6px 4px;
+                font-size: 10px;
+            }
+
+            .skeleton-content {
+                left: 10px;
+                right: 10px;
+                bottom: 12px;
+            }
+        }
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
             }
         }
     </style>
+
 </head>
 
 <body>
@@ -390,6 +652,7 @@
         <!-- HERO -->
 
         <section class="hero">
+
             <span class="hero-label">HAPROVEN ECOSYSTEM</span>
 
             <h1>Haproven Gallery</h1>
@@ -398,6 +661,7 @@
                 Explore photos, events, activities and memorable
                 moments from the Haproven community.
             </p>
+
         </section>
 
         <!-- SOURCE SELECTOR -->
@@ -452,6 +716,14 @@
 
         <section class="gallery-grid" id="galleryGrid"></section>
 
+        <!-- LOAD MORE -->
+
+        <div class="load-more-area" id="loadMoreArea"></div>
+
+        <!-- SCROLL DETECTION -->
+
+        <div id="scrollSentinel"></div>
+
         <!-- FOOTER -->
 
         <footer>
@@ -480,479 +752,1111 @@
 
     </div>
 
-    <script>
 
-        /* CONFIGURATION */
-
-        const LOCAL_BASE = "/gallery/";
-
-        const EXTERNAL_BASE =
-            "https://raw.githubusercontent.com/haproven/haproven-gallery/main/";
-
-        let currentSource = "local";
-        let allPhotos = [];
-        let activeCategory = "All";
-
-        const grid = document.getElementById("galleryGrid");
-        const status = document.getElementById("status");
-
-        const yearSelect = document.getElementById("yearSelect");
-
-        const categoryFilters =
-            document.getElementById("categoryFilters");
-
-        const preview = document.getElementById("preview");
+   
+<script>
+/* =========================================
+   HAPROVEN GALLERY — FINAL JS
+   Optimized for 10,000+ photos
+========================================= */
 
 
-        /* GET BASE URL */
+/* =========================================
+   01. CONFIGURATION
+========================================= */
 
-        function getBaseURL() {
+const LOCAL_MASTER_URL = "/data/gallery.json";
 
-            return currentSource === "local"
-                ? LOCAL_BASE
-                : EXTERNAL_BASE;
+const EXTERNAL_BASE =
+    "https://raw.githubusercontent.com/haproven/haproven-gallery/main/";
 
+const EXTERNAL_MASTER_URL =
+    EXTERNAL_BASE + "data/gallery.json";
+
+const BATCH_SIZE = 12;
+const SCROLL_ROOT_MARGIN = "1000px 0px";
+
+
+/* =========================================
+   02. DOM ELEMENTS
+========================================= */
+
+const grid = document.getElementById("galleryGrid");
+const status = document.getElementById("status");
+const yearSelect = document.getElementById("yearSelect");
+const categoryFilters = document.getElementById("categoryFilters");
+const preview = document.getElementById("preview");
+
+const previewImage = document.getElementById("previewImage");
+const previewTitle = document.getElementById("previewTitle");
+const previewMeta = document.getElementById("previewMeta");
+const closePreviewButton = document.getElementById("closePreview");
+
+if (!grid || !status || !yearSelect || !categoryFilters) {
+    throw new Error("Gallery HTML is missing a required element.");
+}
+
+
+/* =========================================
+   03. CREATE MISSING ELEMENTS
+========================================= */
+
+// Loading area
+let loadMoreArea = document.getElementById("loadMoreArea");
+
+if (!loadMoreArea) {
+    loadMoreArea = document.createElement("div");
+    loadMoreArea.id = "loadMoreArea";
+    loadMoreArea.className = "load-more-area";
+    grid.insertAdjacentElement("afterend", loadMoreArea);
+}
+
+// Scroll sentinel
+let sentinel = document.getElementById("scrollSentinel");
+
+if (!sentinel) {
+    sentinel = document.createElement("div");
+    sentinel.id = "scrollSentinel";
+    sentinel.className = "scrollSentinel";
+    loadMoreArea.insertAdjacentElement("afterend", sentinel);
+}
+
+
+/* =========================================
+   04. GALLERY STATE
+========================================= */
+
+let currentSource = "local";
+
+let masterYears = [];
+let allPhotos = [];
+let filteredPhotos = [];
+
+let activeCategory = "All";
+let activeYear = "All";
+
+let visibleCount = 0;
+
+let currentYearIndex = 0;
+
+let isLoadingYear = false;
+let isRendering = false;
+let isLoadingAllYears = false;
+let hasMoreYears = true;
+
+let requestToken = 0;
+
+let activeController = null;
+let renderFrame = null;
+
+
+/* =========================================
+   05. SOURCE URLS
+========================================= */
+
+function getMasterURL() {
+    return currentSource === "local"
+        ? LOCAL_MASTER_URL
+        : EXTERNAL_MASTER_URL;
+}
+
+
+function getDataURL(file) {
+
+    if (!file) {
+        throw new Error("Year JSON filename is missing.");
+    }
+
+    if (/^https?:\/\//i.test(file)) {
+        return file;
+    }
+
+    const cleanFile = String(file).replace(/^\/+/, "");
+
+    const path = cleanFile.startsWith("data/")
+        ? cleanFile
+        : "data/" + cleanFile;
+
+    const base = currentSource === "local"
+        ? window.location.origin + "/"
+        : EXTERNAL_BASE;
+
+    return new URL(path, base).href;
+}
+
+
+function getImageURL(path) {
+
+    if (!path || typeof path !== "string") {
+        return "";
+    }
+
+    path = path.trim();
+
+    if (/^https?:\/\//i.test(path)) {
+        return path;
+    }
+
+    // Remove leading slash but preserve the remaining path.
+    const cleanPath = path.replace(/^\/+/, "");
+
+    const base = currentSource === "local"
+        ? window.location.origin + "/"
+        : EXTERNAL_BASE;
+
+    return new URL(cleanPath, base).href;
+}
+
+
+/* =========================================
+   06. FETCH JSON
+========================================= */
+
+async function fetchJSON(url, token) {
+
+    const response = await fetch(url, {
+        cache: "no-cache",
+        signal: activeController?.signal
+    });
+
+    if (!response.ok) {
+        throw new Error(
+            "HTTP " + response.status + " — " + url
+        );
+    }
+
+    const data = await response.json();
+
+    if (token !== requestToken) {
+        return null;
+    }
+
+    return data;
+}
+
+
+/* =========================================
+   07. RESET GALLERY
+========================================= */
+
+function resetGallery(clearMaster = true) {
+
+    requestToken++;
+
+    if (activeController) {
+        activeController.abort();
+    }
+
+    activeController = new AbortController();
+
+    if (renderFrame) {
+        cancelAnimationFrame(renderFrame);
+        renderFrame = null;
+    }
+
+    allPhotos = [];
+    filteredPhotos = [];
+
+    activeCategory = "All";
+    activeYear = "All";
+
+    visibleCount = 0;
+    currentYearIndex = 0;
+
+    isLoadingYear = false;
+    isRendering = false;
+    isLoadingAllYears = false;
+    hasMoreYears = true;
+
+    grid.innerHTML = "";
+    loadMoreArea.innerHTML = "";
+
+    if (clearMaster) {
+
+        masterYears = [];
+
+        yearSelect.innerHTML =
+            '<option value="All">All Years</option>';
+    }
+
+    createCategoryFilters();
+
+    return requestToken;
+}
+
+
+/* =========================================
+   08. LOADING UI
+========================================= */
+
+function showLoading(message = "Loading photos...") {
+
+    loadMoreArea.innerHTML = `
+        <div class="loading-indicator">
+            <span class="loader"></span>
+            <span>${message}</span>
+        </div>
+    `;
+}
+
+
+function hideLoading() {
+    loadMoreArea.innerHTML = "";
+}
+
+
+function showSkeletons(count = 6) {
+
+    removeSkeletons();
+
+    for (let i = 0; i < count; i++) {
+
+        const card = document.createElement("article");
+
+        card.className = "gallery-card skeleton-card";
+
+        card.innerHTML = `
+            <div class="skeleton-line skeleton-tag"></div>
+
+            <div class="skeleton-content">
+                <div class="skeleton-line skeleton-title"></div>
+                <div class="skeleton-line skeleton-meta"></div>
+            </div>
+        `;
+
+        grid.appendChild(card);
+    }
+}
+
+
+function removeSkeletons() {
+
+    grid.querySelectorAll(".skeleton-card")
+        .forEach(card => card.remove());
+}
+
+
+function showError(message) {
+
+    status.style.display = "block";
+    status.textContent = message;
+}
+
+
+/* =========================================
+   09. LOAD MASTER JSON
+========================================= */
+
+async function loadGallery() {
+
+    const token = resetGallery(true);
+
+    status.style.display = "block";
+    status.textContent = "Loading gallery...";
+
+    showSkeletons();
+
+    try {
+
+        const master = await fetchJSON(
+            getMasterURL(),
+            token
+        );
+
+        if (!master || token !== requestToken) return;
+
+        if (!Array.isArray(master.years)) {
+            throw new Error("gallery.json must contain a years array.");
         }
 
+        masterYears = [...master.years].sort(
+            (a, b) => Number(b.year) - Number(a.year)
+        );
 
-        /* IMAGE URL HANDLER */
+        if (!masterYears.length) {
 
-        function getImageURL(path) {
+            removeSkeletons();
 
-            if (!path) return "";
+            status.textContent = "No gallery data available.";
 
-            if (/^https?:\/\//i.test(path)) {
-                return path;
-            }
-
-            const cleanPath = path.replace(/^\/+/, "");
-
-            if (currentSource === "local") {
-
-                // Local path: /gallery/2026/art/15.jpeg
-                // Or: ../images/2026/art/15.jpeg
-
-                if (path.startsWith("/gallery/")) {
-                    return window.location.origin + path;
-                }
-
-                if (path.startsWith("/")) {
-                    return window.location.origin + path;
-                }
-
-                if (path.startsWith("../")) {
-                    return new URL(path, window.location.origin + "/gallery/data/").href;
-                }
-
-                return LOCAL_BASE + cleanPath;
-
-            }
-
-            // External GitHub repository paths
-
-            if (path.startsWith("/gallery/")) {
-                return EXTERNAL_BASE + cleanPath.replace(/^gallery\//, "");
-            }
-
-            if (path.startsWith("/")) {
-                return EXTERNAL_BASE + cleanPath;
-            }
-
-            if (path.startsWith("../")) {
-                return EXTERNAL_BASE + cleanPath.replace(/^(\.\.\/)+/, "");
-            }
-
-            return EXTERNAL_BASE + cleanPath;
-
+            return;
         }
 
+        // Populate year dropdown.
+        masterYears.forEach(item => {
 
-        /* LOAD GALLERY */
+            const option = document.createElement("option");
 
-        async function loadGallery() {
+            option.value = String(item.year);
+            option.textContent = String(item.year);
 
-            status.style.display = "block";
-            status.textContent = "Loading gallery...";
+            yearSelect.appendChild(option);
+        });
 
-            grid.innerHTML = "";
-            allPhotos = [];
+        // Load newest year first.
+        await loadNextYear(token);
 
-            yearSelect.innerHTML =
-                '<option value="All">All Years</option>';
+        if (token !== requestToken) return;
 
-            categoryFilters.innerHTML = `
-                <button class="filter-btn active" data-category="All">
-                    All Photos
-                </button>
+        removeSkeletons();
+
+        status.style.display = "none";
+
+        refreshFilteredPhotos(true);
+
+        // Load remaining years in the background.
+        // This makes All Years include every year without
+        // waiting for the user to scroll to the bottom.
+        loadAllYearsInBackground(token);
+
+    } catch (error) {
+
+        if (token !== requestToken) return;
+
+        console.error("Gallery loading error:", error);
+
+        removeSkeletons();
+
+        showError("Unable to load gallery: " + error.message);
+    }
+}
+
+
+/* =========================================
+   10. LOAD ONE YEAR
+========================================= */
+
+async function loadNextYear(token = requestToken) {
+
+    if (isLoadingYear || !hasMoreYears) {
+        return false;
+    }
+
+    if (token !== requestToken) return false;
+
+    const item = masterYears[currentYearIndex];
+
+    if (!item) {
+
+        hasMoreYears = false;
+
+        return false;
+    }
+
+    isLoadingYear = true;
+
+    showLoading("Loading " + item.year + " photos...");
+
+    try {
+
+        const data = await fetchJSON(
+            getDataURL(item.file),
+            token
+        );
+
+        if (!data || token !== requestToken) return false;
+
+        if (!Array.isArray(data.photos)) {
+            throw new Error(
+                "Photos array missing in " + item.file
+            );
+        }
+
+        const year = data.year || item.year;
+
+        const existingKeys = new Set(
+            allPhotos.map(photo =>
+                String(photo.year) + "-" +
+                String(photo.id ?? photo.image)
+            )
+        );
+
+        const newPhotos = data.photos
+            .map(photo => ({
+                ...photo,
+                year: photo.year || year
+            }))
+            .filter(photo => {
+
+                const key =
+                    String(photo.year) + "-" +
+                    String(photo.id ?? photo.image);
+
+                if (existingKeys.has(key)) {
+                    return false;
+                }
+
+                existingKeys.add(key);
+
+                return true;
+            })
+            .sort((a, b) =>
+                String(b.date || "").localeCompare(
+                    String(a.date || "")
+                )
+            );
+
+        allPhotos.push(...newPhotos);
+
+        currentYearIndex++;
+
+        hasMoreYears =
+            currentYearIndex < masterYears.length;
+
+        createCategoryFilters();
+
+        return true;
+
+    } catch (error) {
+
+        if (token !== requestToken) return false;
+
+        console.error(
+            "Year loading error:",
+            item.file,
+            error
+        );
+
+        // Skip a failed year so the remaining years can load.
+        currentYearIndex++;
+
+        hasMoreYears =
+            currentYearIndex < masterYears.length;
+
+        showError(
+            "Unable to load " + item.year +
+            ". Check the JSON filename and try again."
+        );
+
+        return false;
+
+    } finally {
+
+        if (token === requestToken) {
+            isLoadingYear = false;
+            hideLoading();
+        }
+    }
+}
+
+
+/* =========================================
+   11. LOAD ALL YEARS IN BACKGROUND
+========================================= */
+
+async function loadAllYearsInBackground(token) {
+
+    if (isLoadingAllYears) return;
+
+    isLoadingAllYears = true;
+
+    while (
+        token === requestToken &&
+        hasMoreYears &&
+        activeYear === "All"
+    ) {
+
+        const loaded = await loadNextYear(token);
+
+        if (token !== requestToken) break;
+
+        if (loaded) {
+
+            // Keep category filters and results updated.
+            refreshFilteredPhotos(false);
+
+            // Render more cards if the user has reached
+            // the end of the currently rendered collection.
+            fillViewportIfNeeded();
+        }
+    }
+
+    if (token === requestToken) {
+
+        isLoadingAllYears = false;
+
+        hideLoading();
+
+        refreshFilteredPhotos(false);
+
+        updateStatus();
+    }
+}
+
+
+/* =========================================
+   12. CATEGORY FILTERS
+========================================= */
+
+function createCategoryFilters() {
+
+    const categories = [
+        ...new Set(
+            allPhotos
+                .map(photo => photo.category)
+                .filter(Boolean)
+                .map(category => String(category))
+        )
+    ].sort((a, b) => a.localeCompare(b));
+
+    const available = new Set(categories);
+
+    if (
+        activeCategory !== "All" &&
+        !available.has(activeCategory)
+    ) {
+        activeCategory = "All";
+    }
+
+    categoryFilters.innerHTML = "";
+
+    ["All", ...categories].forEach(category => {
+
+        const button = document.createElement("button");
+
+        button.className =
+            "filter-btn" +
+            (category === activeCategory ? " active" : "");
+
+        button.dataset.category = category;
+
+        button.textContent =
+            category === "All"
+                ? "All Photos"
+                : category;
+
+        categoryFilters.appendChild(button);
+    });
+}
+
+
+/* =========================================
+   13. FILTER EVENTS
+========================================= */
+
+categoryFilters.addEventListener("click", event => {
+
+    const button = event.target.closest(".filter-btn");
+
+    if (!button) return;
+
+    activeCategory = button.dataset.category;
+
+    createCategoryFilters();
+
+    refreshFilteredPhotos(true);
+});
+
+
+yearSelect.addEventListener("change", async () => {
+
+    const selectedYear = yearSelect.value;
+
+    // Keep the master year list. Do not clear it here.
+    const token = resetGallery(false);
+
+    activeYear = selectedYear;
+
+    yearSelect.value = selectedYear;
+
+    showSkeletons();
+
+    status.style.display = "block";
+
+    if (selectedYear === "All") {
+
+        status.textContent = "Loading all years...";
+
+        currentYearIndex = 0;
+        hasMoreYears = masterYears.length > 0;
+
+        await loadNextYear(token);
+
+        if (token !== requestToken) return;
+
+        removeSkeletons();
+
+        status.style.display = "none";
+
+        refreshFilteredPhotos(true);
+
+        loadAllYearsInBackground(token);
+
+    } else {
+
+        status.textContent =
+            "Loading " + selectedYear + "...";
+
+        const index = masterYears.findIndex(
+            item => String(item.year) === selectedYear
+        );
+
+        if (index === -1) {
+
+            removeSkeletons();
+
+            showError("Selected year was not found.");
+
+            return;
+        }
+
+        currentYearIndex = index;
+
+        hasMoreYears = true;
+
+        await loadNextYear(token);
+
+        if (token !== requestToken) return;
+
+        removeSkeletons();
+
+        hasMoreYears = false;
+
+        status.style.display = "none";
+
+        refreshFilteredPhotos(true);
+    }
+});
+
+
+/* =========================================
+   14. FILTER PHOTOS
+========================================= */
+
+function getFilteredPhotos() {
+
+    return allPhotos.filter(photo => {
+
+        const categoryMatch =
+            activeCategory === "All" ||
+            String(photo.category || "") === activeCategory;
+
+        const yearMatch =
+            activeYear === "All" ||
+            String(photo.year) === activeYear;
+
+        return categoryMatch && yearMatch;
+    });
+}
+
+
+function refreshFilteredPhotos(reset = false) {
+
+    filteredPhotos = getFilteredPhotos();
+
+    if (reset) {
+
+        grid.innerHTML = "";
+
+        visibleCount = 0;
+
+        removeSkeletons();
+
+        if (!filteredPhotos.length) {
+
+            if (isLoadingAllYears || isLoadingYear) {
+                showSkeletons();
+                return;
+            }
+
+            grid.innerHTML = `
+                <div class="empty">
+                    <h3>No photos found</h3>
+                    <p>No photos are available for this selection.</p>
+                </div>
             `;
 
-            try {
+            return;
+        }
 
-                const base = getBaseURL();
+        renderNextBatch();
 
-                const response = await fetch(
-                    base + "data/gallery.json?v=" + Date.now()
-                );
+    } else {
 
-                if (!response.ok) {
-                    throw new Error(
-                        "gallery.json not found. HTTP " + response.status
-                    );
-                }
+        // New photos may have arrived in the background.
+        // Do not reset already-rendered cards.
+        if (visibleCount < filteredPhotos.length) {
+            fillViewportIfNeeded();
+        }
+    }
 
-                const master = await response.json();
+    updateStatus();
+}
 
-                if (!Array.isArray(master.years)) {
-                    throw new Error("Invalid gallery.json structure.");
-                }
 
-                const results = await Promise.all(
+/* =========================================
+   15. CREATE PHOTO CARD
+========================================= */
 
-                    master.years.map(async item => {
+function createPhotoCard(photo) {
 
-                        try {
+    const imageURL = getImageURL(photo.image);
 
-                            const fileResponse = await fetch(
-                                base + "data/" +
-                                encodeURIComponent(item.file) +
-                                "?v=" + Date.now()
-                            );
+    const card = document.createElement("article");
 
-                            if (!fileResponse.ok) {
-                                throw new Error(
-                                    item.file + " not found"
-                                );
-                            }
+    card.className = "gallery-card";
 
-                            const data = await fileResponse.json();
+    // Image container
+    const imageWrap = document.createElement("div");
 
-                            const option = document.createElement("option");
+    imageWrap.className = "image-wrap";
 
-                            option.value = item.year;
-                            option.textContent = item.year;
+    const img = document.createElement("img");
 
-                            yearSelect.appendChild(option);
+    img.alt = photo.title || "Haproven Gallery";
 
-                            if (!Array.isArray(data.photos)) {
-                                throw new Error(
-                                    "Invalid photos array in " + item.file
-                                );
-                            }
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.fetchPriority = "low";
 
-                            return data.photos.map(photo => ({
-                                ...photo,
-                                year: data.year || item.year
-                            }));
+    img.addEventListener("load", () => {
 
-                        } catch (error) {
+        img.classList.add("loaded");
 
-                            console.error(
-                                "Year file error:",
-                                error
-                            );
+        imageWrap.classList.add("image-ready");
 
-                            return [];
+    }, { once: true });
 
-                        }
+    img.addEventListener("error", () => {
 
-                    })
+        imageWrap.classList.add("image-failed");
 
-                );
+        const errorBox = document.createElement("div");
 
-                allPhotos = results.flat();
+        errorBox.className = "image-error";
 
-                createCategoryFilters();
-                renderGallery();
+        errorBox.innerHTML = `
+            <span>▧</span>
+            <p>Image unavailable</p>
+        `;
 
-                if (!allPhotos.length) {
-                    status.style.display = "block";
-                    status.textContent = "No gallery photos available.";
-                }
+        img.remove();
 
-            } catch (error) {
+        imageWrap.appendChild(errorBox);
 
-                console.error("Gallery error:", error);
+    }, { once: true });
 
-                status.style.display = "block";
+    imageWrap.appendChild(img);
 
-                status.textContent =
-                    "Gallery loading failed: " + error.message;
+    if (imageURL) {
+        img.src = imageURL;
+    } else {
+        img.dispatchEvent(new Event("error"));
+    }
+
+    // Category
+    const category = document.createElement("span");
+
+    category.className = "image-category";
+
+    category.textContent = photo.category || "Gallery";
+
+    // Photo ID
+    const photoId = document.createElement("span");
+
+    photoId.className = "photo-id";
+
+    photoId.textContent =
+        photo.id !== undefined && photo.id !== null
+            ? "#" + photo.id
+            : "";
+
+    // Photo information
+    const info = document.createElement("div");
+
+    info.className = "photo-info";
+
+    const title = document.createElement("h3");
+
+    title.textContent = photo.title || "Untitled Photo";
+
+    const meta = document.createElement("div");
+
+    meta.className = "photo-meta";
+
+    const location = document.createElement("span");
+
+    location.textContent = photo.location
+        ? "📍 " + photo.location
+        : "Haproven";
+
+    const date = document.createElement("span");
+
+    date.textContent = photo.date || photo.year || "";
+
+    meta.append(location, date);
+
+    info.append(title, meta);
+
+    card.append(imageWrap, category, info);
+
+    if (photoId.textContent) {
+        card.appendChild(photoId);
+    }
+
+    card.addEventListener("click", () => {
+        openPreview(photo, imageURL);
+    });
+
+    return card;
+}
+
+
+/* =========================================
+   16. RENDER NEXT BATCH
+========================================= */
+
+function renderNextBatch() {
+
+    if (isRendering) return;
+
+    if (visibleCount >= filteredPhotos.length) {
+        return;
+    }
+
+    isRendering = true;
+
+    const start = visibleCount;
+
+    const end = Math.min(
+        start + BATCH_SIZE,
+        filteredPhotos.length
+    );
+
+    const fragment = document.createDocumentFragment();
+
+    for (let i = start; i < end; i++) {
+
+        fragment.appendChild(
+            createPhotoCard(filteredPhotos[i])
+        );
+    }
+
+    grid.appendChild(fragment);
+
+    visibleCount = end;
+
+    isRendering = false;
+
+    updateStatus();
+
+    if (visibleCount >= filteredPhotos.length) {
+
+        if (isLoadingAllYears) {
+            showLoading("Loading remaining gallery data...");
+        } else {
+            hideLoading();
+        }
+
+    } else {
+
+        showLoading("Scroll to explore more photos");
+    }
+}
+
+
+/* =========================================
+   17. VIEWPORT FILL
+========================================= */
+
+function fillViewportIfNeeded() {
+
+    if (renderFrame) return;
+
+    renderFrame = requestAnimationFrame(() => {
+
+        renderFrame = null;
+
+        if (!sentinel.isConnected) return;
+
+        const rect = sentinel.getBoundingClientRect();
+
+        const nearViewport =
+            rect.top <= window.innerHeight + 1000;
+
+        if (
+            nearViewport &&
+            visibleCount < filteredPhotos.length
+        ) {
+            renderNextBatch();
+
+            // Continue filling if the page is still short.
+            fillViewportIfNeeded();
+        }
+    });
+}
+
+
+/* =========================================
+   18. SCROLL OBSERVER
+========================================= */
+
+const scrollObserver = new IntersectionObserver(
+    entries => {
+
+        entries.forEach(entry => {
+
+            if (!entry.isIntersecting) return;
+
+            if (visibleCount < filteredPhotos.length) {
+
+                renderNextBatch();
+
+            } else if (isLoadingAllYears) {
+
+                showLoading("Loading more photos...");
 
             }
 
-        }
-
-
-        /* CATEGORY FILTERS */
-
-        function createCategoryFilters() {
-
-            const categories = [
-                ...new Set(
-                    allPhotos
-                        .map(photo => photo.category)
-                        .filter(Boolean)
-                )
-            ];
-
-            categoryFilters.innerHTML = "";
-
-            ["All", ...categories].forEach(category => {
-
-                const button = document.createElement("button");
-
-                button.className =
-                    "filter-btn" +
-                    (category === "All" ? " active" : "");
-
-                button.dataset.category = category;
-
-                button.textContent =
-                    category === "All"
-                        ? "All Photos"
-                        : category;
-
-                categoryFilters.appendChild(button);
-
-            });
-
-        }
-
-
-        /* CATEGORY CLICK */
-
-        categoryFilters.addEventListener("click", event => {
-
-            const button = event.target.closest(".filter-btn");
-
-            if (!button) return;
-
-            activeCategory = button.dataset.category;
-
-            document.querySelectorAll(".filter-btn").forEach(btn => {
-
-                btn.classList.toggle(
-                    "active",
-                    btn === button
-                );
-
-            });
-
-            renderGallery();
-
         });
 
+    },
+    {
+        root: null,
+        rootMargin: SCROLL_ROOT_MARGIN,
+        threshold: 0
+    }
+);
 
-        /* YEAR CHANGE */
-
-        yearSelect.addEventListener("change", renderGallery);
+scrollObserver.observe(sentinel);
 
 
-        /* RENDER GALLERY */
+/* =========================================
+   19. STATUS
+========================================= */
 
-        function renderGallery() {
+function updateStatus() {
 
-            const selectedYear = yearSelect.value;
+    if (activeYear === "All") {
 
-            const photos = allPhotos.filter(photo => {
+        status.textContent =
+            visibleCount + " shown · " +
+            allPhotos.length + " loaded";
 
-                const categoryMatch =
-                    activeCategory === "All" ||
-                    photo.category === activeCategory;
+    } else {
 
-                const yearMatch =
-                    selectedYear === "All" ||
-                    String(photo.year) === selectedYear;
+        status.textContent =
+            visibleCount + " shown · " +
+            filteredPhotos.length + " photos";
+    }
 
-                return categoryMatch && yearMatch;
+    status.style.display =
+        isLoadingAllYears || isLoadingYear
+            ? "block"
+            : "none";
+}
 
-            });
 
-            grid.innerHTML = "";
+/* =========================================
+   20. IMAGE PREVIEW
+========================================= */
 
-            if (!photos.length) {
+function openPreview(photo, imageURL) {
 
-                status.style.display = "none";
+    if (!preview || !previewImage) return;
 
-                grid.innerHTML = `
-                    <div class="empty">
-                        <h3>No photos found</h3>
-                        <p>There are no photos in this selection yet.</p>
-                    </div>
-                `;
+    previewImage.src = imageURL || "";
 
+    previewImage.alt = photo.title || "Gallery Photo";
+
+    previewTitle.textContent =
+        photo.title || "Gallery Photo";
+
+    previewMeta.textContent = [
+        photo.location,
+        photo.date || photo.year,
+        photo.category,
+        photo.id !== undefined && photo.id !== null
+            ? "#" + photo.id
+            : ""
+    ].filter(Boolean).join(" · ");
+
+    preview.classList.add("active");
+}
+
+
+function closePreview() {
+
+    if (!preview) return;
+
+    preview.classList.remove("active");
+
+    if (previewImage) {
+        previewImage.src = "";
+    }
+}
+
+
+if (closePreviewButton) {
+    closePreviewButton.addEventListener(
+        "click",
+        closePreview
+    );
+}
+
+
+if (preview) {
+
+    preview.addEventListener("click", event => {
+
+        if (event.target === preview) {
+            closePreview();
+        }
+    });
+}
+
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closePreview();
+    }
+});
+
+
+/* =========================================
+   21. SOURCE SWITCH
+========================================= */
+
+document.querySelectorAll(".source-btn")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const source = button.dataset.source;
+
+            if (
+                !source ||
+                source === currentSource
+            ) {
                 return;
-
             }
 
-            status.style.display = "none";
+            currentSource = source;
 
-            photos.forEach(photo => {
+            document.querySelectorAll(".source-btn")
+                .forEach(item => {
 
-                const imageUrl = getImageURL(photo.image);
-
-                const card = document.createElement("article");
-                card.className = "gallery-card";
-
-                const imageWrap = document.createElement("div");
-                imageWrap.className = "image-wrap";
-
-                const img = document.createElement("img");
-
-                img.src = imageUrl;
-                img.alt = photo.title || "Haproven Gallery Photo";
-
-                img.loading = "lazy";
-                img.decoding = "async";
-
-                img.onerror = () => {
-
-                    const errorBox = document.createElement("div");
-
-                    errorBox.className = "image-error";
-                    errorBox.textContent = "Image unavailable";
-
-                    img.replaceWith(errorBox);
-
-                };
-
-                const category = document.createElement("span");
-
-                category.className = "image-category";
-                category.textContent = photo.category || "Gallery";
-
-                imageWrap.append(img, category);
-
-                const info = document.createElement("div");
-                info.className = "photo-info";
-
-                const title = document.createElement("h3");
-
-                title.textContent =
-                    photo.title || "Untitled Photo";
-
-                const meta = document.createElement("div");
-                meta.className = "photo-meta";
-
-                const location = document.createElement("span");
-
-                location.textContent =
-                    "📍 " + (photo.location || "Haproven");
-
-                const date = document.createElement("span");
-
-                date.textContent =
-                    photo.date || photo.year || "";
-
-                meta.append(location, date);
-
-                info.append(title, meta);
-
-                card.append(imageWrap, info);
-
-                card.addEventListener("click", () => {
-
-                    openPreview(photo, imageUrl);
-
-                });
-
-                grid.appendChild(card);
-
-            });
-
-        }
-
-
-        /* IMAGE PREVIEW */
-
-        function openPreview(photo, imageUrl) {
-
-            const image = document.getElementById("previewImage");
-
-            image.src = imageUrl;
-
-            image.alt = photo.title || "";
-
-            document.getElementById("previewTitle").textContent =
-                photo.title || "Gallery Photo";
-
-            document.getElementById("previewMeta").textContent =
-                [
-                    photo.location,
-                    photo.date,
-                    photo.category
-                ]
-                .filter(Boolean)
-                .join(" · ");
-
-            preview.classList.add("active");
-
-        }
-
-
-        /* CLOSE PREVIEW */
-
-        function closePreview() {
-
-            preview.classList.remove("active");
-
-            document.getElementById("previewImage").src = "";
-
-        }
-
-        document.getElementById("closePreview")
-            .addEventListener("click", closePreview);
-
-        preview.addEventListener("click", event => {
-
-            if (event.target === preview) {
-                closePreview();
-            }
-
-        });
-
-        document.addEventListener("keydown", event => {
-
-            if (event.key === "Escape") {
-                closePreview();
-            }
-
-        });
-
-
-        /* SOURCE SWITCH */
-
-        document.querySelectorAll(".source-btn").forEach(button => {
-
-            button.addEventListener("click", () => {
-
-                if (currentSource === button.dataset.source) return;
-
-                currentSource = button.dataset.source;
-
-                document.querySelectorAll(".source-btn").forEach(btn => {
-
-                    btn.classList.toggle(
+                    item.classList.toggle(
                         "active",
-                        btn === button
+                        item.dataset.source === source
                     );
-
                 });
 
-                activeCategory = "All";
-
-                loadGallery();
-
-            });
-
+            loadGallery();
         });
+    });
 
 
-        /* INITIAL LOAD */
+/* =========================================
+   22. INITIALIZE
+========================================= */
 
-        loadGallery();
+loadGallery();
 
-    </script>
+</script>
+
 
 </body>
+
 </html>
