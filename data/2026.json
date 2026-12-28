@@ -8,7 +8,7 @@
             "category": "Events",
             "location": "S.J. High School",
             "date": "2026-07-08",
-            "image": "/gallerygallery/events/technology-awareness.webp"
+            "image": "/gallery/events/technology-awareness.webp"
         },
         {
             "id": 2,
@@ -16,7 +16,7 @@
             "category": "Activities",
             "location": "School",
             "date": "2026-12-02",
-            "image": "/gallerygallery/activities/jugaad-science.webp"
+            "image": "/gallery/activities/jugaad-science.webp"
         },
         {
             
@@ -41,7 +41,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/3.jpeg"
+            "image": "/gallery/2026/art/3.jpeg"
         },
         {
             "id": 6,
@@ -49,7 +49,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/4.jpeg"
+            "image": "/gallery/2026/art/4.jpeg"
         },
         {
             "id": 7,
@@ -57,7 +57,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/5.jpeg"
+            "image": "/gallery/2026/art/5.jpeg"
         },
         {
             "id": 8,
@@ -65,7 +65,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/6.jpeg"
+            "image": "/gallery/2026/art/6.jpeg"
         },
         {
             "id": 9,
@@ -73,7 +73,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/7.jpeg"
+            "image": "/gallery/2026/art/7.jpeg"
         },
         {
             "id": 10,
@@ -81,7 +81,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/8.jpeg"
+            "image": "/gallery/2026/art/8.jpeg"
         },
         {
             "id": 11,
@@ -89,7 +89,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/9.jpeg"
+            "image": "/gallery/2026/art/9.jpeg"
         },
         {
             "id": 12,
@@ -97,7 +97,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/10.jpeg"
+            "image": "/gallery/2026/art/10.jpeg"
         },
         {
             "id": 13,
@@ -105,7 +105,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/11.jpeg"
+            "image": "/gallery/2026/art/11.jpeg"
         },
         {
             "id": 14,
@@ -113,7 +113,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/12.jpeg"
+            "image": "/gallery/2026/art/12.jpeg"
         },
         {
             "id": 15,
@@ -121,7 +121,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/13.jpeg"
+            "image": "/gallery/2026/art/13.jpeg"
         },
         {
             "id": 16,
@@ -129,7 +129,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/14.jpeg"
+            "image": "/gallery/2026/art/14.jpeg"
         },
         {
             "id": 17,
@@ -137,7 +137,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/15.jpeg"
+            "image": "/gallery/2026/art/15.jpeg"
         },
         {
             "id": 18,
@@ -145,7 +145,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/16.jpeg"
+            "image": "/gallery/2026/art/16.jpeg"
         },
         {
             "id": 19,
@@ -153,7 +153,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/17.jpeg"
+            "image": "/gallery/2026/art/17.jpeg"
         },
         {
             "id": 20,
@@ -161,7 +161,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/18.jpeg"
+            "image": "/gallery/2026/art/18.jpeg"
         },
         {
             "id": 21,
@@ -169,7 +169,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/19.jpeg"
+            "image": "/gallery/2026/art/19.jpeg"
         },
         {
             "id": 22,
@@ -177,7 +177,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/20.jpeg"
+            "image": "/gallery/2026/art/20.jpeg"
         },
         {
             "id": 23,
@@ -185,7 +185,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/21.jpeg"
+            "image": "/gallery/2026/art/21.jpeg"
         },
         {
             "id": 24,
@@ -193,7 +193,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/22.jpeg"
+            "image": "/gallery/2026/art/22.jpeg"
         },
         {
             "id": 25,
@@ -201,7 +201,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/23.jpeg"
+            "image": "/gallery/2026/art/23.jpeg"
         },
         {
             "id": 26,
@@ -209,7 +209,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/24.jpeg"
+            "image": "/gallery/2026/art/24.jpeg"
         },
         {
             "id": 27,
@@ -217,7 +217,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/25.jpeg"
+            "image": "/gallery/2026/art/25.jpeg"
         },
         {
             "id": 28,
@@ -225,7 +225,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/26.jpeg"
+            "image": "/gallery/2026/art/26.jpeg"
         },
         {
             "id": 29,
@@ -233,7 +233,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/27.jpeg"
+            "image": "/gallery/2026/art/27.jpeg"
         },
         {
             "id": 30,
@@ -241,7 +241,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/28.jpeg"
+            "image": "/gallery/2026/art/28.jpeg"
         },
         {
             "id": 31,
@@ -249,7 +249,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/29.jpeg"
+            "image": "/gallery/2026/art/29.jpeg"
         },
         {
             "id": 32,
@@ -257,7 +257,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "/gallerygallery/2026/art/30.jpeg"
+            "image": "/gallery/2026/art/30.jpeg"
         }
     ]
 }
