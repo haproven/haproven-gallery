@@ -1,0 +1,24 @@
+
+{
+    "year": 2027,
+    "photos": [
+    
+        {
+            
+            "id": 63,
+            "title": "Vishnupur Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur",
+            "date": "2026-11-19",
+            "image": "/gallery/2026/art/1.jpeg"
+        },
+        {
+            "id": 32,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "/gallery/2026/art/30.jpeg"
+        }
+    ]
+}
