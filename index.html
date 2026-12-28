@@ -9,7 +9,7 @@
     <title>Haproven Gallery | Photo Collection</title>
 
     <meta name="description"
-        content="Explore photos, events, activities and community moments from the Haproven ecosystem.">
+        content="Explore photos, events, activities and memorable moments from the Haproven ecosystem.">
 
     <meta name="theme-color" content="#2563eb">
 
@@ -38,13 +38,14 @@
             color: var(--text);
         }
 
-        button {
+        button,
+        select {
             font: inherit;
             cursor: pointer;
         }
 
         .container {
-            width: min(1200px, 100% - 36px);
+            width: min(1200px, calc(100% - 36px));
             margin: auto;
             padding: 45px 0 70px;
         }
@@ -78,6 +79,47 @@
             max-width: 600px;
             margin: auto;
             font-size: 14px;
+        }
+
+        /* SOURCE */
+
+        .source-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .source-label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .source-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .source-btn {
+            padding: 9px 17px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: white;
+            color: var(--muted);
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .source-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .source-btn:hover {
+            border-color: var(--primary);
         }
 
         /* CONTROLS */
@@ -132,7 +174,7 @@
             font-size: 14px;
         }
 
-        /* GALLERY GRID */
+        /* GALLERY */
 
         .gallery-grid {
             display: grid;
@@ -169,7 +211,7 @@
             transition: .35s;
         }
 
-        .gallery-card:hover img {
+        .gallery-card:hover .image-wrap img {
             transform: scale(1.04);
         }
 
@@ -190,6 +232,7 @@
 
         .photo-info h3 {
             font-size: 16px;
+            line-height: 1.4;
             margin-bottom: 9px;
         }
 
@@ -214,13 +257,30 @@
             border-radius: var(--radius);
         }
 
+        .empty h3 {
+            margin-bottom: 8px;
+        }
+
+        /* IMAGE ERROR */
+
+        .image-error {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 12px;
+            background: #e8eef8;
+        }
+
         /* PREVIEW */
 
         .preview {
             position: fixed;
             inset: 0;
             z-index: 1000;
-            background: rgba(0, 0, 0, .88);
+            background: rgba(0, 0, 0, .9);
             display: none;
             align-items: center;
             justify-content: center;
@@ -232,7 +292,7 @@
         }
 
         .preview-content {
-            max-width: 900px;
+            max-width: 1000px;
             width: 100%;
             text-align: center;
         }
@@ -247,6 +307,7 @@
         .preview h3 {
             color: white;
             margin-top: 15px;
+            font-size: 18px;
         }
 
         .preview p {
@@ -295,6 +356,10 @@
                 width: 100%;
             }
 
+            .filter-btn {
+                padding: 8px 12px;
+            }
+
             .search-box select {
                 width: 100%;
             }
@@ -322,36 +387,72 @@
 
     <main class="container">
 
+        <!-- HERO -->
+
         <section class="hero">
             <span class="hero-label">HAPROVEN ECOSYSTEM</span>
+
             <h1>Haproven Gallery</h1>
+
             <p>
                 Explore photos, events, activities and memorable
                 moments from the Haproven community.
             </p>
         </section>
 
-        <section class="controls">
+        <!-- SOURCE SELECTOR -->
 
-            <div class="filters" id="categoryFilters">
-                <button class="filter-btn active" data-category="All">
-                    All Photos
+        <section class="source-section">
+
+            <span class="source-label">Gallery Source:</span>
+
+            <div class="source-buttons">
+
+                <button class="source-btn active" data-source="local">
+                    Local
                 </button>
-            </div>
 
-            <div class="search-box">
-                <select id="yearSelect">
-                    <option value="All">All Years</option>
-                </select>
+                <button class="source-btn" data-source="external">
+                    External
+                </button>
+
             </div>
 
         </section>
+
+        <!-- FILTERS -->
+
+        <section class="controls">
+
+            <div class="filters" id="categoryFilters">
+
+                <button class="filter-btn active" data-category="All">
+                    All Photos
+                </button>
+
+            </div>
+
+            <div class="search-box">
+
+                <select id="yearSelect">
+                    <option value="All">All Years</option>
+                </select>
+
+            </div>
+
+        </section>
+
+        <!-- STATUS -->
 
         <div class="status" id="status">
             Loading gallery...
         </div>
 
+        <!-- GALLERY -->
+
         <section class="gallery-grid" id="galleryGrid"></section>
+
+        <!-- FOOTER -->
 
         <footer>
             © Haproven Gallery · Part of the Haproven Ecosystem
@@ -362,43 +463,141 @@
     <!-- IMAGE PREVIEW -->
 
     <div class="preview" id="preview">
-        <button class="close-preview" id="closePreview">&times;</button>
+
+        <button class="close-preview" id="closePreview">
+            &times;
+        </button>
 
         <div class="preview-content">
+
             <img id="previewImage" src="" alt="">
+
             <h3 id="previewTitle"></h3>
+
             <p id="previewMeta"></p>
+
         </div>
+
     </div>
 
     <script>
-        const GALLERY_BASE =
+
+        /* CONFIGURATION */
+
+        const LOCAL_BASE = "/gallery/";
+
+        const EXTERNAL_BASE =
             "https://raw.githubusercontent.com/haproven/haproven-gallery/main/";
 
-        const MASTER_URL =
-            GALLERY_BASE + "/data/gallery.json";
-
-        const grid = document.getElementById("galleryGrid");
-        const status = document.getElementById("status");
-        const yearSelect = document.getElementById("yearSelect");
-        const categoryFilters = document.getElementById("categoryFilters");
-
+        let currentSource = "local";
         let allPhotos = [];
         let activeCategory = "All";
 
-        // LOAD MASTER INDEX
+        const grid = document.getElementById("galleryGrid");
+        const status = document.getElementById("status");
+
+        const yearSelect = document.getElementById("yearSelect");
+
+        const categoryFilters =
+            document.getElementById("categoryFilters");
+
+        const preview = document.getElementById("preview");
+
+
+        /* GET BASE URL */
+
+        function getBaseURL() {
+
+            return currentSource === "local"
+                ? LOCAL_BASE
+                : EXTERNAL_BASE;
+
+        }
+
+
+        /* IMAGE URL HANDLER */
+
+        function getImageURL(path) {
+
+            if (!path) return "";
+
+            if (/^https?:\/\//i.test(path)) {
+                return path;
+            }
+
+            const cleanPath = path.replace(/^\/+/, "");
+
+            if (currentSource === "local") {
+
+                // Local path: /gallery/2026/art/15.jpeg
+                // Or: ../images/2026/art/15.jpeg
+
+                if (path.startsWith("/gallery/")) {
+                    return window.location.origin + path;
+                }
+
+                if (path.startsWith("/")) {
+                    return window.location.origin + path;
+                }
+
+                if (path.startsWith("../")) {
+                    return new URL(path, window.location.origin + "/gallery/data/").href;
+                }
+
+                return LOCAL_BASE + cleanPath;
+
+            }
+
+            // External GitHub repository paths
+
+            if (path.startsWith("/gallery/")) {
+                return EXTERNAL_BASE + cleanPath.replace(/^gallery\//, "");
+            }
+
+            if (path.startsWith("/")) {
+                return EXTERNAL_BASE + cleanPath;
+            }
+
+            if (path.startsWith("../")) {
+                return EXTERNAL_BASE + cleanPath.replace(/^(\.\.\/)+/, "");
+            }
+
+            return EXTERNAL_BASE + cleanPath;
+
+        }
+
+
+        /* LOAD GALLERY */
 
         async function loadGallery() {
+
+            status.style.display = "block";
+            status.textContent = "Loading gallery...";
+
+            grid.innerHTML = "";
+            allPhotos = [];
+
+            yearSelect.innerHTML =
+                '<option value="All">All Years</option>';
+
+            categoryFilters.innerHTML = `
+                <button class="filter-btn active" data-category="All">
+                    All Photos
+                </button>
+            `;
+
             try {
-                status.style.display = "block";
-                status.textContent = "Loading gallery...";
+
+                const base = getBaseURL();
 
                 const response = await fetch(
-                    MASTER_URL + "?v=" + Date.now()
+                    base + "data/gallery.json?v=" + Date.now()
                 );
 
                 if (!response.ok) {
-                    throw new Error("Master gallery file not found.");
+                    throw new Error(
+                        "gallery.json not found. HTTP " + response.status
+                    );
                 }
 
                 const master = await response.json();
@@ -407,35 +606,37 @@
                     throw new Error("Invalid gallery.json structure.");
                 }
 
-                const years = master.years;
-
-                yearSelect.innerHTML =
-                    '<option value="All">All Years</option>';
-
-                years.forEach(item => {
-                    const option = document.createElement("option");
-                    option.value = item.year;
-                    option.textContent = item.year;
-                    yearSelect.appendChild(option);
-                });
-
                 const results = await Promise.all(
-                    years.map(async item => {
+
+                    master.years.map(async item => {
+
                         try {
+
                             const fileResponse = await fetch(
-                                GALLERY_BASE + "data/" +
+                                base + "data/" +
                                 encodeURIComponent(item.file) +
                                 "?v=" + Date.now()
                             );
 
                             if (!fileResponse.ok) {
-                                throw new Error(item.file + " not found");
+                                throw new Error(
+                                    item.file + " not found"
+                                );
                             }
 
                             const data = await fileResponse.json();
 
+                            const option = document.createElement("option");
+
+                            option.value = item.year;
+                            option.textContent = item.year;
+
+                            yearSelect.appendChild(option);
+
                             if (!Array.isArray(data.photos)) {
-                                throw new Error("Invalid photos array");
+                                throw new Error(
+                                    "Invalid photos array in " + item.file
+                                );
                             }
 
                             return data.photos.map(photo => ({
@@ -444,10 +645,18 @@
                             }));
 
                         } catch (error) {
-                            console.error(error);
+
+                            console.error(
+                                "Year file error:",
+                                error
+                            );
+
                             return [];
+
                         }
+
                     })
+
                 );
 
                 allPhotos = results.flat();
@@ -455,17 +664,29 @@
                 createCategoryFilters();
                 renderGallery();
 
+                if (!allPhotos.length) {
+                    status.style.display = "block";
+                    status.textContent = "No gallery photos available.";
+                }
+
             } catch (error) {
-                console.error(error);
+
+                console.error("Gallery error:", error);
+
+                status.style.display = "block";
 
                 status.textContent =
-                    "Unable to load gallery. Check repository and JSON files.";
+                    "Gallery loading failed: " + error.message;
+
             }
+
         }
 
-        // CATEGORY FILTERS
+
+        /* CATEGORY FILTERS */
 
         function createCategoryFilters() {
+
             const categories = [
                 ...new Set(
                     allPhotos
@@ -477,6 +698,7 @@
             categoryFilters.innerHTML = "";
 
             ["All", ...categories].forEach(category => {
+
                 const button = document.createElement("button");
 
                 button.className =
@@ -484,14 +706,23 @@
                     (category === "All" ? " active" : "");
 
                 button.dataset.category = category;
+
                 button.textContent =
-                    category === "All" ? "All Photos" : category;
+                    category === "All"
+                        ? "All Photos"
+                        : category;
 
                 categoryFilters.appendChild(button);
+
             });
+
         }
 
+
+        /* CATEGORY CLICK */
+
         categoryFilters.addEventListener("click", event => {
+
             const button = event.target.closest(".filter-btn");
 
             if (!button) return;
@@ -499,22 +730,32 @@
             activeCategory = button.dataset.category;
 
             document.querySelectorAll(".filter-btn").forEach(btn => {
-                btn.classList.toggle("active", btn === button);
+
+                btn.classList.toggle(
+                    "active",
+                    btn === button
+                );
+
             });
 
             renderGallery();
+
         });
 
-        // YEAR FILTER
+
+        /* YEAR CHANGE */
 
         yearSelect.addEventListener("change", renderGallery);
 
-        // RENDER PHOTOS
+
+        /* RENDER GALLERY */
 
         function renderGallery() {
+
             const selectedYear = yearSelect.value;
 
             const photos = allPhotos.filter(photo => {
+
                 const categoryMatch =
                     activeCategory === "All" ||
                     photo.category === activeCategory;
@@ -524,25 +765,31 @@
                     String(photo.year) === selectedYear;
 
                 return categoryMatch && yearMatch;
+
             });
 
             grid.innerHTML = "";
 
-            status.style.display = photos.length ? "none" : "block";
-
             if (!photos.length) {
-                status.textContent = "";
+
+                status.style.display = "none";
+
                 grid.innerHTML = `
                     <div class="empty">
                         <h3>No photos found</h3>
                         <p>There are no photos in this selection yet.</p>
                     </div>
                 `;
+
                 return;
+
             }
 
+            status.style.display = "none";
+
             photos.forEach(photo => {
-                const imageUrl = GALLERY_BASE + photo.image;
+
+                const imageUrl = getImageURL(photo.image);
 
                 const card = document.createElement("article");
                 card.className = "gallery-card";
@@ -551,17 +798,26 @@
                 imageWrap.className = "image-wrap";
 
                 const img = document.createElement("img");
+
                 img.src = imageUrl;
                 img.alt = photo.title || "Haproven Gallery Photo";
+
                 img.loading = "lazy";
                 img.decoding = "async";
 
                 img.onerror = () => {
-                    img.alt = "Image unavailable";
-                    img.style.opacity = ".25";
+
+                    const errorBox = document.createElement("div");
+
+                    errorBox.className = "image-error";
+                    errorBox.textContent = "Image unavailable";
+
+                    img.replaceWith(errorBox);
+
                 };
 
                 const category = document.createElement("span");
+
                 category.className = "image-category";
                 category.textContent = photo.category || "Gallery";
 
@@ -571,67 +827,131 @@
                 info.className = "photo-info";
 
                 const title = document.createElement("h3");
-                title.textContent = photo.title || "Untitled Photo";
+
+                title.textContent =
+                    photo.title || "Untitled Photo";
 
                 const meta = document.createElement("div");
                 meta.className = "photo-meta";
 
                 const location = document.createElement("span");
-                location.textContent = "📍 " + (photo.location || "Haproven");
+
+                location.textContent =
+                    "📍 " + (photo.location || "Haproven");
 
                 const date = document.createElement("span");
-                date.textContent = photo.date || photo.year || "";
+
+                date.textContent =
+                    photo.date || photo.year || "";
 
                 meta.append(location, date);
+
                 info.append(title, meta);
+
                 card.append(imageWrap, info);
 
                 card.addEventListener("click", () => {
+
                     openPreview(photo, imageUrl);
+
                 });
 
                 grid.appendChild(card);
+
             });
+
         }
 
-        // IMAGE PREVIEW
+
+        /* IMAGE PREVIEW */
 
         function openPreview(photo, imageUrl) {
-            document.getElementById("previewImage").src = imageUrl;
-            document.getElementById("previewImage").alt = photo.title || "";
+
+            const image = document.getElementById("previewImage");
+
+            image.src = imageUrl;
+
+            image.alt = photo.title || "";
 
             document.getElementById("previewTitle").textContent =
                 photo.title || "Gallery Photo";
 
             document.getElementById("previewMeta").textContent =
-                [photo.location, photo.date, photo.category]
-                    .filter(Boolean)
-                    .join(" · ");
+                [
+                    photo.location,
+                    photo.date,
+                    photo.category
+                ]
+                .filter(Boolean)
+                .join(" · ");
 
-            document.getElementById("preview").classList.add("active");
+            preview.classList.add("active");
+
         }
 
+
+        /* CLOSE PREVIEW */
+
         function closePreview() {
-            document.getElementById("preview").classList.remove("active");
+
+            preview.classList.remove("active");
+
+            document.getElementById("previewImage").src = "";
+
         }
 
         document.getElementById("closePreview")
             .addEventListener("click", closePreview);
 
-        document.getElementById("preview")
-            .addEventListener("click", event => {
-                if (event.target.id === "preview") {
-                    closePreview();
-                }
-            });
+        preview.addEventListener("click", event => {
 
-        document.addEventListener("keydown", event => {
-            if (event.key === "Escape") closePreview();
+            if (event.target === preview) {
+                closePreview();
+            }
+
         });
 
-        // START
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+                closePreview();
+            }
+
+        });
+
+
+        /* SOURCE SWITCH */
+
+        document.querySelectorAll(".source-btn").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                if (currentSource === button.dataset.source) return;
+
+                currentSource = button.dataset.source;
+
+                document.querySelectorAll(".source-btn").forEach(btn => {
+
+                    btn.classList.toggle(
+                        "active",
+                        btn === button
+                    );
+
+                });
+
+                activeCategory = "All";
+
+                loadGallery();
+
+            });
+
+        });
+
+
+        /* INITIAL LOAD */
 
         loadGallery();
+
     </script>
 
 </body>
