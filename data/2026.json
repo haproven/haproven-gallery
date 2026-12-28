@@ -24,7 +24,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "../images/2026/art/1.jpeg"
+            "image": "./images/2026/art/1.jpeg"
         },
         {
             "id": 4,
@@ -32,7 +32,7 @@
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
-            "image": "../images/2026/art/2.jpeg"
+            "image": "./images/2026/art/2.jpeg"
         },
         {
             "id": 5,
