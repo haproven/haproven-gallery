@@ -3,7 +3,11 @@
     "description": "Photos and moments from the Haproven ecosystem.",
     "years": [
         {
-            "year": 2026,
+            "year": 2027,
+            "file": "2026.json"
+        },
+        {
+            "year": 2027,
             "file": "2026.json"
         },
         {
