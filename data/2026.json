@@ -1,0 +1,262 @@
+
+{
+    "year": 2026,
+    "photos": [
+        {
+            "id": 1,
+            "title": "Technology Awareness",
+            "category": "Events",
+            "location": "S.J. High School",
+            "date": "2026-07-08",
+            "image": "../images/events/technology-awareness.webp"
+        },
+        {
+            "id": 2,
+            "title": "Jugaad Science",
+            "category": "Activities",
+            "location": "School",
+            "date": "2026-12-02",
+            "image": "../images/activities/jugaad-science.webp"
+        },
+        {
+            "id": 3,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/1.jpeg"
+        },
+        {
+            "id": 4,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/2.jpeg"
+        },
+        {
+            "id": 5,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/3.jpeg"
+        },
+        {
+            "id": 6,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/4.jpeg"
+        },
+        {
+            "id": 7,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/5.jpeg"
+        },
+        {
+            "id": 8,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/6.jpeg"
+        },
+        {
+            "id": 9,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/7.jpeg"
+        },
+        {
+            "id": 10,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/8.jpeg"
+        },
+        {
+            "id": 11,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/9.jpeg"
+        },
+        {
+            "id": 12,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/10.jpeg"
+        },
+        {
+            "id": 13,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/11.jpeg"
+        },
+        {
+            "id": 14,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/12.jpeg"
+        },
+        {
+            "id": 15,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/13.jpeg"
+        },
+        {
+            "id": 16,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/14.jpeg"
+        },
+        {
+            "id": 17,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/15.jpeg"
+        },
+        {
+            "id": 18,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/16.jpeg"
+        },
+        {
+            "id": 19,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/17.jpeg"
+        },
+        {
+            "id": 20,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/18.jpeg"
+        },
+        {
+            "id": 21,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/19.jpeg"
+        },
+        {
+            "id": 22,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/20.jpeg"
+        },
+        {
+            "id": 23,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/21.jpeg"
+        },
+        {
+            "id": 24,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/22.jpeg"
+        },
+        {
+            "id": 25,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/23.jpeg"
+        },
+        {
+            "id": 26,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/24.jpeg"
+        },
+        {
+            "id": 27,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/25.jpeg"
+        },
+        {
+            "id": 28,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/26.jpeg"
+        },
+        {
+            "id": 29,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/27.jpeg"
+        },
+        {
+            "id": 30,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/28.jpeg"
+        },
+        {
+            "id": 31,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/29.jpeg"
+        },
+        {
+            "id": 32,
+            "title": "Vishnupur Art & Painting Competition 2026",
+            "category": "Competition",
+            "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-11-19",
+            "image": "../images/2026/art/30.jpeg"
+        }
+    ]
+}

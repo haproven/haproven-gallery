@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Haproven Gallery | Photo Collection</title>
+
+    <meta name="description"
+        content="Explore photos, events, activities and community moments from the Haproven ecosystem.">
+
+    <meta name="theme-color" content="#2563eb">
+
+    <link rel="icon" href="https://github.com/haproven.png">
+
+    <style>
+        :root {
+            --bg: #f4f7fc;
+            --card: #ffffff;
+            --text: #16192c;
+            --muted: #64748b;
+            --primary: #376cfe;
+            --border: #e2e8f0;
+            --radius: 14px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1200px, 100% - 36px);
+            margin: auto;
+            padding: 45px 0 70px;
+        }
+
+        /* HERO */
+
+        .hero {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            color: var(--primary);
+            background: #dbeafe;
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 600px;
+            margin: auto;
+            font-size: 14px;
+        }
+
+        /* CONTROLS */
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--muted);
+            padding: 9px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .search-box select {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: white;
+            color: var(--text);
+            outline: none;
+            min-width: 130px;
+        }
+
+        /* STATUS */
+
+        .status {
+            text-align: center;
+            color: var(--muted);
+            padding: 35px 15px;
+            font-size: 14px;
+        }
+
+        /* GALLERY GRID */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: .25s;
+            cursor: pointer;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, .09);
+        }
+
+        .image-wrap {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            background: #e8eef8;
+            overflow: hidden;
+        }
+
+        .image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: .35s;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .image-category {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(15, 23, 42, .75);
+            color: white;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .photo-info {
+            padding: 15px;
+        }
+
+        .photo-info h3 {
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .photo-meta {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 7px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* EMPTY */
+
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px 15px;
+            color: var(--muted);
+            background: white;
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+        }
+
+        /* PREVIEW */
+
+        .preview {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, .88);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .preview.active {
+            display: flex;
+        }
+
+        .preview-content {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .preview img {
+            max-width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .preview h3 {
+            color: white;
+            margin-top: 15px;
+        }
+
+        .preview p {
+            color: #cbd5e1;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .close-preview {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: transparent;
+            color: white;
+            border: none;
+            font-size: 32px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 45px;
+        }
+
+        @media (max-width: 800px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                width: calc(100% - 24px);
+                padding-top: 30px;
+            }
+
+            .controls {
+                align-items: stretch;
+            }
+
+            .filters {
+                width: 100%;
+            }
+
+            .search-box select {
+                width: 100%;
+            }
+
+            .gallery-grid {
+                gap: 10px;
+            }
+
+            .photo-info {
+                padding: 11px;
+            }
+
+            .photo-info h3 {
+                font-size: 13px;
+            }
+
+            .photo-meta {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="hero-label">HAPROVEN ECOSYSTEM</span>
+            <h1>Haproven Gallery</h1>
+            <p>
+                Explore photos, events, activities and memorable
+                moments from the Haproven community.
+            </p>
+        </section>
+
+        <section class="controls">
+
+            <div class="filters" id="categoryFilters">
+                <button class="filter-btn active" data-category="All">
+                    All Photos
+                </button>
+            </div>
+
+            <div class="search-box">
+                <select id="yearSelect">
+                    <option value="All">All Years</option>
+                </select>
+            </div>
+
+        </section>
+
+        <div class="status" id="status">
+            Loading gallery...
+        </div>
+
+        <section class="gallery-grid" id="galleryGrid"></section>
+
+        <footer>
+            © Haproven Gallery · Part of the Haproven Ecosystem
+        </footer>
+
+    </main>
+
+    <!-- IMAGE PREVIEW -->
+
+    <div class="preview" id="preview">
+        <button class="close-preview" id="closePreview">&times;</button>
+
+        <div class="preview-content">
+            <img id="previewImage" src="" alt="">
+            <h3 id="previewTitle"></h3>
+            <p id="previewMeta"></p>
+        </div>
+    </div>
+
+    <script>
+        const GALLERY_BASE =
+            "https://raw.githubusercontent.com/haproven/haproven-gallery/main/";
+
+        const MASTER_URL =
+            GALLERY_BASE + "data/gallery.json";
+
+        const grid = document.getElementById("galleryGrid");
+        const status = document.getElementById("status");
+        const yearSelect = document.getElementById("yearSelect");
+        const categoryFilters = document.getElementById("categoryFilters");
+
+        let allPhotos = [];
+        let activeCategory = "All";
+
+        // LOAD MASTER INDEX
+
+        async function loadGallery() {
+            try {
+                status.style.display = "block";
+                status.textContent = "Loading gallery...";
+
+                const response = await fetch(
+                    MASTER_URL + "?v=" + Date.now()
+                );
+
+                if (!response.ok) {
+                    throw new Error("Master gallery file not found.");
+                }
+
+                const master = await response.json();
+
+                if (!Array.isArray(master.years)) {
+                    throw new Error("Invalid gallery.json structure.");
+                }
+
+                const years = master.years;
+
+                yearSelect.innerHTML =
+                    '<option value="All">All Years</option>';
+
+                years.forEach(item => {
+                    const option = document.createElement("option");
+                    option.value = item.year;
+                    option.textContent = item.year;
+                    yearSelect.appendChild(option);
+                });
+
+                const results = await Promise.all(
+                    years.map(async item => {
+                        try {
+                            const fileResponse = await fetch(
+                                GALLERY_BASE + "data/" +
+                                encodeURIComponent(item.file) +
+                                "?v=" + Date.now()
+                            );
+
+                            if (!fileResponse.ok) {
+                                throw new Error(item.file + " not found");
+                            }
+
+                            const data = await fileResponse.json();
+
+                            if (!Array.isArray(data.photos)) {
+                                throw new Error("Invalid photos array");
+                            }
+
+                            return data.photos.map(photo => ({
+                                ...photo,
+                                year: data.year || item.year
+                            }));
+
+                        } catch (error) {
+                            console.error(error);
+                            return [];
+                        }
+                    })
+                );
+
+                allPhotos = results.flat();
+
+                createCategoryFilters();
+                renderGallery();
+
+            } catch (error) {
+                console.error(error);
+
+                status.textContent =
+                    "Unable to load gallery. Check repository and JSON files.";
+            }
+        }
+
+        // CATEGORY FILTERS
+
+        function createCategoryFilters() {
+            const categories = [
+                ...new Set(
+                    allPhotos
+                        .map(photo => photo.category)
+                        .filter(Boolean)
+                )
+            ];
+
+            categoryFilters.innerHTML = "";
+
+            ["All", ...categories].forEach(category => {
+                const button = document.createElement("button");
+
+                button.className =
+                    "filter-btn" +
+                    (category === "All" ? " active" : "");
+
+                button.dataset.category = category;
+                button.textContent =
+                    category === "All" ? "All Photos" : category;
+
+                categoryFilters.appendChild(button);
+            });
+        }
+
+        categoryFilters.addEventListener("click", event => {
+            const button = event.target.closest(".filter-btn");
+
+            if (!button) return;
+
+            activeCategory = button.dataset.category;
+
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.classList.toggle("active", btn === button);
+            });
+
+            renderGallery();
+        });
+
+        // YEAR FILTER
+
+        yearSelect.addEventListener("change", renderGallery);
+
+        // RENDER PHOTOS
+
+        function renderGallery() {
+            const selectedYear = yearSelect.value;
+
+            const photos = allPhotos.filter(photo => {
+                const categoryMatch =
+                    activeCategory === "All" ||
+                    photo.category === activeCategory;
+
+                const yearMatch =
+                    selectedYear === "All" ||
+                    String(photo.year) === selectedYear;
+
+                return categoryMatch && yearMatch;
+            });
+
+            grid.innerHTML = "";
+
+            status.style.display = photos.length ? "none" : "block";
+
+            if (!photos.length) {
+                status.textContent = "";
+                grid.innerHTML = `
+                    <div class="empty">
+                        <h3>No photos found</h3>
+                        <p>There are no photos in this selection yet.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            photos.forEach(photo => {
+                const imageUrl = GALLERY_BASE + photo.image;
+
+                const card = document.createElement("article");
+                card.className = "gallery-card";
+
+                const imageWrap = document.createElement("div");
+                imageWrap.className = "image-wrap";
+
+                const img = document.createElement("img");
+                img.src = imageUrl;
+                img.alt = photo.title || "Haproven Gallery Photo";
+                img.loading = "lazy";
+                img.decoding = "async";
+
+                img.onerror = () => {
+                    img.alt = "Image unavailable";
+                    img.style.opacity = ".25";
+                };
+
+                const category = document.createElement("span");
+                category.className = "image-category";
+                category.textContent = photo.category || "Gallery";
+
+                imageWrap.append(img, category);
+
+                const info = document.createElement("div");
+                info.className = "photo-info";
+
+                const title = document.createElement("h3");
+                title.textContent = photo.title || "Untitled Photo";
+
+                const meta = document.createElement("div");
+                meta.className = "photo-meta";
+
+                const location = document.createElement("span");
+                location.textContent = "📍 " + (photo.location || "Haproven");
+
+                const date = document.createElement("span");
+                date.textContent = photo.date || photo.year || "";
+
+                meta.append(location, date);
+                info.append(title, meta);
+                card.append(imageWrap, info);
+
+                card.addEventListener("click", () => {
+                    openPreview(photo, imageUrl);
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // IMAGE PREVIEW
+
+        function openPreview(photo, imageUrl) {
+            document.getElementById("previewImage").src = imageUrl;
+            document.getElementById("previewImage").alt = photo.title || "";
+
+            document.getElementById("previewTitle").textContent =
+                photo.title || "Gallery Photo";
+
+            document.getElementById("previewMeta").textContent =
+                [photo.location, photo.date, photo.category]
+                    .filter(Boolean)
+                    .join(" · ");
+
+            document.getElementById("preview").classList.add("active");
+        }
+
+        function closePreview() {
+            document.getElementById("preview").classList.remove("active");
+        }
+
+        document.getElementById("closePreview")
+            .addEventListener("click", closePreview);
+
+        document.getElementById("preview")
+            .addEventListener("click", event => {
+                if (event.target.id === "preview") {
+                    closePreview();
+                }
+            });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") closePreview();
+        });
+
+        // START
+
+        loadGallery();
+    </script>
+
+</body>
+</html>
