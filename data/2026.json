@@ -1,19 +1,634 @@
 
+
 {
     "year": 2026,
     "photos": [
-       
         {
-            "id": 2,
-            "title": "Jugaad Science",
+            "id": "j1",
+            "title": "Haproven Jugaad Science Challenge",
             "category": "Activities",
-            "location": "School",
+            "location": "Vishnupur, Sitamarhi, Bihar",
             "date": "2026-12-02",
-            "image": "/gallery/activities/jugaad-science.webp"
+            "image": "/gallery/jugaad/1.webp"
         },
         {
+            "id": "j2",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/2.webp"
+        },
+        {
+            "id": "j3",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/3.webp"
+        },
+        {
+            "id": "j4",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/4.webp"
+        },
+        {
+            "id": "j5",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/5.webp"
+        },
+        {
+            "id": "j6",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/6.webp"
+        },
+        {
+            "id": "j7",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/7.webp"
+        },
+        {
+            "id": "j8",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/8.webp"
+        },
+        {
+            "id": "j9",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/9.webp"
+        },
+        {
+            "id": "j10",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/10.webp"
+        },
+        {
+            "id": "j11",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/11.webp"
+        },
+        {
+            "id": "j12",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/12.webp"
+        },
+        {
+            "id": "j13",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/13.webp"
+        },
+        {
+            "id": "j14",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/14.webp"
+        },
+        {
+            "id": "j15",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/15.webp"
+        },
+        {
+            "id": "j16",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/16.webp"
+        },
+        {
+            "id": "j17",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/17.webp"
+        },
+        {
+            "id": "j18",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/18.webp"
+        },
+        {
+            "id": "j19",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/19.webp"
+        },
+        {
+            "id": "j20",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/20.webp"
+        },
+        {
+            "id": "j21",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/21.webp"
+        },
+        {
+            "id": "j22",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/22.webp"
+        },
+        {
+            "id": "j23",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/23.webp"
+        },
+        {
+            "id": "j24",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/24.webp"
+        },
+        {
+            "id": "j25",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/25.webp"
+        },
+        {
+            "id": "j26",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/26.webp"
+        },
+        {
+            "id": "j27",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/27.webp"
+        },
+        {
+            "id": "j28",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/28.webp"
+        },
+        {
+            "id": "j29",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/29.webp"
+        },
+        {
+            "id": "j30",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/30.webp"
+        },
+        {
+            "id": "j31",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/31.webp"
+        },
+        {
+            "id": "j32",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/32.webp"
+        },
+        {
+            "id": "j33",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/33.webp"
+        },
+        {
+            "id": "j34",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/34.webp"
+        },
+        {
+            "id": "j35",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/35.webp"
+        },
+        {
+            "id": "j36",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/36.webp"
+        },
+        {
+            "id": "j37",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/37.webp"
+        },
+        {
+            "id": "j38",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/38.webp"
+        },
+        {
+            "id": "j39",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/39.webp"
+        },
+        {
+            "id": "j40",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/40.webp"
+        },
+        {
+            "id": "j41",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/41.webp"
+        },
+        {
+            "id": "j42",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/42.webp"
+        },
+        {
+            "id": "j43",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/43.webp"
+        },
+        {
+            "id": "j44",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/44.webp"
+        },
+        {
+            "id": "j45",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/45.webp"
+        },
+        {
+            "id": "j46",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/46.webp"
+        },
+        {
+            "id": "j47",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/47.webp"
+        },
+        {
+            "id": "j48",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/48.webp"
+        },
+        {
+            "id": "j49",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/49.webp"
+        },
+        {
+            "id": "j50",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/50.webp"
+        },
+        {
+            "id": "j51",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/51.webp"
+        },
+        {
+            "id": "j52",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/52.webp"
+        },
+        {
+            "id": "j53",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/53.webp"
+        },
+        {
+            "id": "j54",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/54.webp"
+        },
+        {
+            "id": "j55",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/55.webp"
+        },
+        {
+            "id": "j56",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/56.webp"
+        },
+        {
+            "id": "j57",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/57.webp"
+        },
+        {
+            "id": "j58",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/58.webp"
+        },
+        {
+            "id": "j59",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/59.webp"
+        },
+        {
+            "id": "j60",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/60.webp"
+        },
+        {
+            "id": "j61",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/61.webp"
+        },
+        {
+            "id": "j62",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarhi, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/62.webp"
+        },
+        {
+            "id": "j63",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarit, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/63.webp"
+        },
+        {
+            "id": "j64",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarita, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/64.webp"
+        },
+        {
+            "id": "j65",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarita, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/65.webp"
+        },
+        {
+            "id": "j66",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarita, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/66.webp"
+        },
+        {
+            "id": "j67",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarita, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/67.webp"
+        },
+        {
+            "id": "j68",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarita, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/68.webp"
+        },
+        {
+            "id": "j69",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarita, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/69.webp"
+        },
+        {
+            "id": "j70",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarita, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/70.webp"
+        },
+        {
+            "id": "j71",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarita, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/71.webp"
+        },
+        {
+            "id": "j72",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarita, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/72.webp"
+        },
+        {
+            "id": "j73",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarita, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/73.webp"
+        },
+        {
+            "id": "j74",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarita, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/74.webp"
+        },
+        {
+            "id": "j75",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarita, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/75.webp"
+        },
+        {
+            "id": "j76",
+            "title": "Haproven Jugaad Science Challenge",
+            "category": "Activities",
+            "location": "Vishnupur, Sitamarita, Bihar",
+            "date": "2026-12-02",
+            "image": "/gallery/jugaad/76.webp"
+        },
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        {
             
-            "id": 3,
+            "id": "A1",
             "title": "Vishnupur Painting Competition 2026",
             "category": "Competition",
             "location": "Swadhyayi Vidya Sthali, Vishnupur",
