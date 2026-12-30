@@ -2,14 +2,7 @@
 {
     "year": 2026,
     "photos": [
-        {
-            "id": 1,
-            "title": "Technology Awareness",
-            "category": "Events",
-            "location": "S.J. High School",
-            "date": "2026-07-08",
-            "image": "/gallery/events/technology-awareness.webp"
-        },
+       
         {
             "id": 2,
             "title": "Jugaad Science",
@@ -258,6 +251,69 @@
             "location": "Swadhyayi Vidya Sthali, Vishnupur, Sitamarhi, Bihar",
             "date": "2026-11-19",
             "image": "/gallery/2026/art/30.jpeg"
+        }, {
+            "id": 1,
+            "title": "Technology Awareness",
+            "category": "Events",
+            "location": "S.J. High School",
+            "date": "2026-07-08",
+            "image": "/gallery/2026/tech/1.webp"
+        },
+        {
+            "id": 2,
+            "title": "Technology Awareness",
+            "category": "Events",
+            "location": "S.J. High School",
+            "date": "2026-07-08",
+            "image": "/gallery/2026/tech/2.webp"
+        },
+        {
+            "id": 3,
+            "title": "Technology Awareness",
+            "category": "Events",
+            "location": "S.J. High School",
+            "date": "2026-07-08",
+            "image": "/gallery/2026/tech/3.webp"
+        },
+        {
+            "id": 4,
+            "title": "Technology Awareness",
+            "category": "Events",
+            "location": "S.J. High School",
+            "date": "2026-07-08",
+            "image": "/gallery/2026/tech/4.webp"
+        },
+        {
+            "id": 5,
+            "title": "Technology Awareness",
+            "category": "Events",
+            "location": "S.J. High School",
+            "date": "2026-07-08",
+            "image": "/gallery/2026/tech/5.webp"
+        },
+        {
+            "id": 6,
+            "title": "Technology Awareness",
+            "category": "Events",
+            "location": "S.J. High School",
+            "date": "2026-07-08",
+            "image": "/gallery/2026/tech/6.webp"
+        },
+        {
+            "id": 7,
+            "title": "Technology Awareness",
+            "category": "Events",
+            "location": "S.J. High School",
+            "date": "2026-07-08",
+            "image": "/gallery/2026/tech/7.webp"
+        },
+        {
+            "id": 8,
+            "title": "Technology Awareness",
+            "category": "Events",
+            "location": "S.J. High School",
+            "date": "2026-07-08",
+            "image": "/gallery/2026/tech/8.webp"
         }
     ]
 }
